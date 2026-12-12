@@ -4,7 +4,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) ![Node 24](https://img.shields.io/badge/node-24-green.svg) ![Local only](https://img.shields.io/badge/network-none-lightgrey.svg)
 
-![LeanRelay: a failing test run before and after](assets/demo.svg)
+![What a coding agent reads after npm test, with and without LeanRelay](assets/demo.svg)
 
 LeanRelay sits between your coding agent and your repository:
 
@@ -13,6 +13,10 @@ LeanRelay sits between your coding agent and your repository:
 - **One memory for both agents.** A decision or handoff written in Claude Code is there when you open Codex, and the other way round.
 
 Everything runs locally in one SQLite file. No API key, no model calls, no network, no telemetry. Secrets are redacted before anything is stored.
+
+## See it in 25 seconds
+
+![Install, connect a project, compact test output in Claude Code, and Codex picking up the handoff the next morning](assets/tutorial.gif)
 
 ## Install
 
