@@ -1,0 +1,23 @@
+{
+  "name": "leanrelay",
+  "displayName": "LeanRelay",
+  "version": "0.1.0",
+  "description": "Lean context, shared memory, relayed between Claude Code and Codex: relevant memory injected per prompt, compact test/build/git/search output, handoffs across sessions. Local, no API key.",
+  "author": {
+    "name": "Phoenix"
+  },
+  "homepage": "https://github.com/phuccancode/leanrelay",
+  "repository": "https://github.com/phuccancode/leanrelay",
+  "license": "Apache-2.0",
+  "keywords": [
+    "memory",
+    "mcp",
+    "token-optimization",
+    "context",
+    "codex",
+    "handoff"
+  ],
+  "network": {
+    "hosts": []
+  }
+}

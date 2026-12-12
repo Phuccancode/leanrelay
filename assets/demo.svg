@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<rect width="100%" height="100%" rx="16" fill="#0f172a"/>
+<text x="40" y="52" fill="#e2e8f0" font-size="26" font-weight="700" font-family="system-ui,-apple-system,Segoe UI,sans-serif">LeanRelay: same failure, 94% fewer bytes in the agent's context</text>
+<rect x="40" y="80" width="540" height="440" rx="12" fill="#1e293b"/>
+<text x="60" y="114" fill="#fb923c" font-size="18" font-weight="700">Before</text>
+<text x="560" y="114" fill="#94a3b8" font-size="15" text-anchor="end">232 lines · 6.7 KB</text>
+<text x="60" y="148" fill="#e2e8f0" font-size="15" xml:space="preserve">$ npm test</text>
+<text x="60" y="171" fill="#64748b" font-size="15" xml:space="preserve">✔ parses record 0 (0.0ms)</text>
+<text x="60" y="194" fill="#64748b" font-size="15" xml:space="preserve">✔ parses record 1 (0.1ms)</text>
+<text x="60" y="217" fill="#64748b" font-size="15" xml:space="preserve">✔ parses record 2 (0.2ms)</text>
+<text x="60" y="240" fill="#64748b" font-size="15" xml:space="preserve">✔ parses record 3 (0.3ms)</text>
+<text x="60" y="263" fill="#64748b" font-size="15" xml:space="preserve">✔ parses record 4 (0.4ms)</text>
+<text x="60" y="286" fill="#64748b" font-size="15" xml:space="preserve">✔ parses record 5 (0.5ms)</text>
+<text x="60" y="309" fill="#64748b" font-size="15" xml:space="preserve">✔ parses record 6 (0.6ms)</text>
+<text x="60" y="332" fill="#475569" font-size="15" xml:space="preserve">     ⋮   (180 passing lines)</text>
+<text x="60" y="355" fill="#f87171" font-size="15" xml:space="preserve">✖ rejects expired token (3.1ms)</text>
+<text x="60" y="378" fill="#f87171" font-size="15" xml:space="preserve">  401 !== 200</text>
+<text x="60" y="401" fill="#64748b" font-size="15" xml:space="preserve">✔ formats row 0 (0.1ms)</text>
+<text x="60" y="424" fill="#64748b" font-size="15" xml:space="preserve">✔ formats row 1 (0.1ms)</text>
+<text x="60" y="447" fill="#475569" font-size="15" xml:space="preserve">     ⋮   (40 more passing lines)</text>
+<text x="60" y="470" fill="#cbd5e1" font-size="15" xml:space="preserve">ℹ pass 221</text>
+<text x="60" y="493" fill="#cbd5e1" font-size="15" xml:space="preserve">ℹ fail 1</text>
+<rect x="620" y="80" width="540" height="440" rx="12" fill="#1e293b"/>
+<text x="640" y="114" fill="#2dd4bf" font-size="18" font-weight="700">With LeanRelay</text>
+<text x="1140" y="114" fill="#94a3b8" font-size="15" text-anchor="end">12 lines · 0.4 KB · exit code 1 kept</text>
+<text x="640" y="148" fill="#e2e8f0" font-size="15" xml:space="preserve">$ npm test        # via LeanRelay</text>
+<text x="640" y="171" fill="#f87171" font-size="15" xml:space="preserve">✖ rejects expired token (3.1ms)</text>
+<text x="640" y="194" fill="#f87171" font-size="15" xml:space="preserve">  AssertionError: Expected values to be strictly equal:</text>
+<text x="640" y="217" fill="#f87171" font-size="15" xml:space="preserve">  401 !== 200</text>
+<text x="640" y="240" fill="#cbd5e1" font-size="15" xml:space="preserve">    at TestContext (test/auth.test.mjs:42:12)</text>
+<text x="640" y="263" fill="#cbd5e1" font-size="15" xml:space="preserve">ℹ tests 222</text>
+<text x="640" y="286" fill="#cbd5e1" font-size="15" xml:space="preserve">ℹ pass 221</text>
+<text x="640" y="309" fill="#cbd5e1" font-size="15" xml:space="preserve">ℹ fail 1</text>
+<text x="640" y="332" fill="#2dd4bf" font-size="15" xml:space="preserve">[leanrelay test: 12 of 232 lines shown;</text>
+<text x="640" y="355" fill="#2dd4bf" font-size="15" xml:space="preserve"> full output: leanrelay artifact show 1a2b3c4d]</text>
+</svg>

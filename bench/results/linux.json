@@ -1,0 +1,1151 @@
+{
+  "environment": {
+    "node": "v24.22.2",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz"
+  },
+  "gitStatus": {
+    "files": 1000,
+    "originalBytes": 15890,
+    "returnedBytes": 726,
+    "retrieveBytes": 17337,
+    "reduction": 0.9543108873505349,
+    "withFullRetrieval": -0.13675267463813712,
+    "elapsedMs": 117.59071100000003,
+    "exactRetrieval": true,
+    "exit": 0
+  },
+  "memory": {
+    "facts": 10000,
+    "projects": 20,
+    "queries": 100,
+    "precisionAt5": 0.932,
+    "recallAt5": 1,
+    "noMatchFalsePositives": 0,
+    "p95Ms": 5.835782999999992,
+    "foreignHits": 0,
+    "budgetViolations": 0
+  },
+  "accuracy": {
+    "facts": 222,
+    "budgetBytes": 1200,
+    "baseline": {
+      "queries": 196,
+      "top1Accuracy": 0.8709677419354839,
+      "meanPrecisionOfReturned": 0.4144265232974909,
+      "meanItemsReturned": 3.1020408163265305,
+      "noiseFalsePositiveRate": 0.4,
+      "meanResponseBytes": 938.5612244897959,
+      "top1ByClass": {
+        "keywords": 1,
+        "prompt": 0.5,
+        "identifier": 1,
+        "vietnamese-unaccented": 1
+      }
+    },
+    "current": {
+      "queries": 196,
+      "top1Accuracy": 1,
+      "meanPrecisionOfReturned": 1,
+      "meanItemsReturned": 0.9489795918367347,
+      "noiseFalsePositiveRate": 0,
+      "meanResponseBytes": 253.12244897959184,
+      "top1ByClass": {
+        "keywords": 1,
+        "prompt": 1,
+        "identifier": 1,
+        "vietnamese-unaccented": 1
+      }
+    },
+    "note": "Synthetic labeled corpus; baseline is the v0.1 algorithm re-implemented in bench/runner.mjs. Bytes are the response text delivered to the agent (JSON for baseline, rendered text for current)."
+  },
+  "hooks": {
+    "sessionStart": {
+      "p50": 109.91788700000006,
+      "p95": 130.97314300000016
+    },
+    "userPromptSubmit": {
+      "p50": 115.6628639999999,
+      "p95": 130.16595599999982
+    },
+    "postToolUse": {
+      "p50": 147.01086000000032,
+      "p95": 305.15295400000014
+    },
+    "note": "Wall time per hook process on this machine, including Node start-up; target 500 ms."
+  },
+  "filters": {
+    "fixtures": 16,
+    "unit": "UTF-8 bytes of what the agent receives, footer included",
+    "medianSaving": 0.6531755915317559,
+    "p95Saving": 0.991604608683434,
+    "minSaving": 0,
+    "goldMissing": 0,
+    "rows": [
+      {
+        "name": "node-test-failing",
+        "class": "test",
+        "exit": 1,
+        "raw": 6688,
+        "shown": 412,
+        "saving": 0.9383971291866029,
+        "passthrough": false,
+        "goldMissing": 0
+      },
+      {
+        "name": "node-test-passing",
+        "class": "test",
+        "exit": 0,
+        "raw": 10488,
+        "shown": 144,
+        "saving": 0.9862700228832952,
+        "passthrough": false,
+        "goldMissing": 0
+      },
+      {
+        "name": "jest-failing",
+        "class": "test",
+        "exit": 1,
+        "raw": 1606,
+        "shown": 557,
+        "saving": 0.6531755915317559,
+        "passthrough": false,
+        "goldMissing": 0
+      },
+      {
+        "name": "pytest-failing",
+        "class": "test",
+        "exit": 1,
+        "raw": 1569,
+        "shown": 813,
+        "saving": 0.48183556405353734,
+        "passthrough": false,
+        "goldMissing": 0
+      },
+      {
+        "name": "cargo-test-failing",
+        "class": "test",
+        "exit": 101,
+        "raw": 6682,
+        "shown": 545,
+        "saving": 0.9184375935348698,
+        "passthrough": false,
+        "goldMissing": 0
+      },
+      {
+        "name": "go-test-failing",
+        "class": "test",
+        "exit": 1,
+        "raw": 3180,
+        "shown": 224,
+        "saving": 0.929559748427673,
+        "passthrough": false,
+        "goldMissing": 0
+      },
+      {
+        "name": "git-diff",
+        "class": "git",
+        "exit": 0,
+        "raw": 4656,
+        "shown": 3444,
+        "saving": 0.2603092783505154,
+        "passthrough": false,
+        "goldMissing": 0
+      },
+      {
+        "name": "git-status-long",
+        "class": "git",
+        "exit": 0,
+        "raw": 1962,
+        "shown": 945,
+        "saving": 0.518348623853211,
+        "passthrough": false,
+        "goldMissing": 0
+      },
+      {
+        "name": "git-log",
+        "class": "git",
+        "exit": 0,
+        "raw": 8539,
+        "shown": 2203,
+        "saving": 0.7420072608033728,
+        "passthrough": false,
+        "goldMissing": 0
+      },
+      {
+        "name": "rg-matches",
+        "class": "search",
+        "exit": 0,
+        "raw": 9427,
+        "shown": 4341,
+        "saving": 0.5395141614511509,
+        "passthrough": false,
+        "goldMissing": 0
+      },
+      {
+        "name": "find-files",
+        "class": "search",
+        "exit": 0,
+        "raw": 16356,
+        "shown": 5698,
+        "saving": 0.6516263145023233,
+        "passthrough": false,
+        "goldMissing": 0
+      },
+      {
+        "name": "gh-json",
+        "class": "data",
+        "exit": 0,
+        "raw": 8483,
+        "shown": 540,
+        "saving": 0.9363432747848639,
+        "passthrough": false,
+        "goldMissing": 0
+      },
+      {
+        "name": "docker-logs",
+        "class": "data",
+        "exit": 0,
+        "raw": 28468,
+        "shown": 239,
+        "saving": 0.991604608683434,
+        "passthrough": false,
+        "goldMissing": 0
+      },
+      {
+        "name": "cargo-clippy",
+        "class": "build",
+        "exit": 101,
+        "raw": 3334,
+        "shown": 3334,
+        "saving": 0,
+        "passthrough": true,
+        "goldMissing": 0
+      },
+      {
+        "name": "npm-install",
+        "class": "build",
+        "exit": 0,
+        "raw": 1176,
+        "shown": 463,
+        "saving": 0.6062925170068028,
+        "passthrough": false,
+        "goldMissing": 0
+      },
+      {
+        "name": "unknown-command",
+        "class": "passthrough",
+        "raw": 2890,
+        "shown": 2890,
+        "saving": 0,
+        "passthrough": true,
+        "goldMissing": 0
+      }
+    ]
+  },
+  "storedBytes": 5382144,
+  "providerUsage": null,
+  "rawQueries": [
+    {
+      "i": 0,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 11.002949999999828,
+      "bytes": 321,
+      "foreign": 0
+    },
+    {
+      "i": 1,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.1888709999998355,
+      "bytes": 340,
+      "foreign": 0
+    },
+    {
+      "i": 2,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.579765999999836,
+      "bytes": 411,
+      "foreign": 0
+    },
+    {
+      "i": 3,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 4.046395000000075,
+      "bytes": 354,
+      "foreign": 0
+    },
+    {
+      "i": 4,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.6048840000000837,
+      "bytes": 411,
+      "foreign": 0
+    },
+    {
+      "i": 5,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.212229999999863,
+      "bytes": 345,
+      "foreign": 0
+    },
+    {
+      "i": 6,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.9971160000000054,
+      "bytes": 414,
+      "foreign": 0
+    },
+    {
+      "i": 7,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.320656999999983,
+      "bytes": 345,
+      "foreign": 0
+    },
+    {
+      "i": 8,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.655909000000065,
+      "bytes": 411,
+      "foreign": 0
+    },
+    {
+      "i": 9,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.5143789999999626,
+      "bytes": 301,
+      "foreign": 0
+    },
+    {
+      "i": 10,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.2705439999999726,
+      "bytes": 433,
+      "foreign": 0
+    },
+    {
+      "i": 11,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.616279999999961,
+      "bytes": 386,
+      "foreign": 0
+    },
+    {
+      "i": 12,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.4645720000000892,
+      "bytes": 329,
+      "foreign": 0
+    },
+    {
+      "i": 13,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.400075999999899,
+      "bytes": 439,
+      "foreign": 0
+    },
+    {
+      "i": 14,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.397472999999991,
+      "bytes": 380,
+      "foreign": 0
+    },
+    {
+      "i": 15,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.827868999999964,
+      "bytes": 341,
+      "foreign": 0
+    },
+    {
+      "i": 16,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.4139430000000175,
+      "bytes": 380,
+      "foreign": 0
+    },
+    {
+      "i": 17,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.393434999999954,
+      "bytes": 439,
+      "foreign": 0
+    },
+    {
+      "i": 18,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.1892709999999624,
+      "bytes": 329,
+      "foreign": 0
+    },
+    {
+      "i": 19,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.3527919999999085,
+      "bytes": 386,
+      "foreign": 0
+    },
+    {
+      "i": 20,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 5.108232000000044,
+      "bytes": 438,
+      "foreign": 0
+    },
+    {
+      "i": 21,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.908770000000004,
+      "bytes": 309,
+      "foreign": 0
+    },
+    {
+      "i": 22,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.073912000000064,
+      "bytes": 421,
+      "foreign": 0
+    },
+    {
+      "i": 23,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.726867000000084,
+      "bytes": 408,
+      "foreign": 0
+    },
+    {
+      "i": 24,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 5.95025099999998,
+      "bytes": 369,
+      "foreign": 0
+    },
+    {
+      "i": 25,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 5.096307999999908,
+      "bytes": 355,
+      "foreign": 0
+    },
+    {
+      "i": 26,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 5.120496000000003,
+      "bytes": 421,
+      "foreign": 0
+    },
+    {
+      "i": 27,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 5.9291299999999865,
+      "bytes": 362,
+      "foreign": 0
+    },
+    {
+      "i": 28,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 5.084136999999828,
+      "bytes": 421,
+      "foreign": 0
+    },
+    {
+      "i": 29,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.708950000000186,
+      "bytes": 355,
+      "foreign": 0
+    },
+    {
+      "i": 30,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 5.700738000000001,
+      "bytes": 422,
+      "foreign": 0
+    },
+    {
+      "i": 31,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.216460999999981,
+      "bytes": 355,
+      "foreign": 0
+    },
+    {
+      "i": 32,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.8432769999999437,
+      "bytes": 385,
+      "foreign": 0
+    },
+    {
+      "i": 33,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 4.21965699999987,
+      "bytes": 309,
+      "foreign": 0
+    },
+    {
+      "i": 34,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.579291000000012,
+      "bytes": 438,
+      "foreign": 0
+    },
+    {
+      "i": 35,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.417061999999987,
+      "bytes": 391,
+      "foreign": 0
+    },
+    {
+      "i": 36,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.7559289999999237,
+      "bytes": 333,
+      "foreign": 0
+    },
+    {
+      "i": 37,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.5706239999999525,
+      "bytes": 444,
+      "foreign": 0
+    },
+    {
+      "i": 38,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.433693000000176,
+      "bytes": 385,
+      "foreign": 0
+    },
+    {
+      "i": 39,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 4.657149000000118,
+      "bytes": 345,
+      "foreign": 0
+    },
+    {
+      "i": 40,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.8118979999999283,
+      "bytes": 438,
+      "foreign": 0
+    },
+    {
+      "i": 41,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.316193999999996,
+      "bytes": 391,
+      "foreign": 0
+    },
+    {
+      "i": 42,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.9750189999999748,
+      "bytes": 333,
+      "foreign": 0
+    },
+    {
+      "i": 43,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.3886660000000575,
+      "bytes": 355,
+      "foreign": 0
+    },
+    {
+      "i": 44,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.06478200000015,
+      "bytes": 474,
+      "foreign": 0
+    },
+    {
+      "i": 45,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.778921999999966,
+      "bytes": 309,
+      "foreign": 0
+    },
+    {
+      "i": 46,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.471659000000045,
+      "bytes": 421,
+      "foreign": 0
+    },
+    {
+      "i": 47,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.885506000000078,
+      "bytes": 408,
+      "foreign": 0
+    },
+    {
+      "i": 48,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.674066000000039,
+      "bytes": 369,
+      "foreign": 0
+    },
+    {
+      "i": 49,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.261322000000064,
+      "bytes": 355,
+      "foreign": 0
+    },
+    {
+      "i": 50,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.789638999999852,
+      "bytes": 421,
+      "foreign": 0
+    },
+    {
+      "i": 51,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.9580000000000837,
+      "bytes": 309,
+      "foreign": 0
+    },
+    {
+      "i": 52,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.445714999999836,
+      "bytes": 421,
+      "foreign": 0
+    },
+    {
+      "i": 53,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.817843000000039,
+      "bytes": 355,
+      "foreign": 0
+    },
+    {
+      "i": 54,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.9959329999999227,
+      "bytes": 386,
+      "foreign": 0
+    },
+    {
+      "i": 55,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.914940999999999,
+      "bytes": 391,
+      "foreign": 0
+    },
+    {
+      "i": 56,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.593332000000146,
+      "bytes": 385,
+      "foreign": 0
+    },
+    {
+      "i": 57,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 4.170781999999917,
+      "bytes": 398,
+      "foreign": 0
+    },
+    {
+      "i": 58,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.121631000000207,
+      "bytes": 385,
+      "foreign": 0
+    },
+    {
+      "i": 59,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 5.126426000000038,
+      "bytes": 391,
+      "foreign": 0
+    },
+    {
+      "i": 60,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.8693889999999556,
+      "bytes": 333,
+      "foreign": 0
+    },
+    {
+      "i": 61,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.177057999999988,
+      "bytes": 444,
+      "foreign": 0
+    },
+    {
+      "i": 62,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.516506000000163,
+      "bytes": 385,
+      "foreign": 0
+    },
+    {
+      "i": 63,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.737715999999864,
+      "bytes": 345,
+      "foreign": 0
+    },
+    {
+      "i": 64,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.5228740000000016,
+      "bytes": 438,
+      "foreign": 0
+    },
+    {
+      "i": 65,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.8380349999999908,
+      "bytes": 355,
+      "foreign": 0
+    },
+    {
+      "i": 66,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 4.499002999999902,
+      "bytes": 333,
+      "foreign": 0
+    },
+    {
+      "i": 67,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.07755700000007,
+      "bytes": 355,
+      "foreign": 0
+    },
+    {
+      "i": 68,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.745147000000088,
+      "bytes": 474,
+      "foreign": 0
+    },
+    {
+      "i": 69,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 4.468678999999838,
+      "bytes": 309,
+      "foreign": 0
+    },
+    {
+      "i": 70,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.9888109999999415,
+      "bytes": 421,
+      "foreign": 0
+    },
+    {
+      "i": 71,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.8143139999999676,
+      "bytes": 408,
+      "foreign": 0
+    },
+    {
+      "i": 72,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 4.605974999999944,
+      "bytes": 369,
+      "foreign": 0
+    },
+    {
+      "i": 73,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.4044209999999566,
+      "bytes": 355,
+      "foreign": 0
+    },
+    {
+      "i": 74,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.6021210000001247,
+      "bytes": 474,
+      "foreign": 0
+    },
+    {
+      "i": 75,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.6032769999999346,
+      "bytes": 309,
+      "foreign": 0
+    },
+    {
+      "i": 76,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.479861000000028,
+      "bytes": 385,
+      "foreign": 0
+    },
+    {
+      "i": 77,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.3041880000000674,
+      "bytes": 391,
+      "foreign": 0
+    },
+    {
+      "i": 78,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 4.230752999999822,
+      "bytes": 386,
+      "foreign": 0
+    },
+    {
+      "i": 79,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.6915700000001834,
+      "bytes": 391,
+      "foreign": 0
+    },
+    {
+      "i": 80,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.933048000000099,
+      "bytes": 385,
+      "foreign": 0
+    },
+    {
+      "i": 81,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.3672520000000077,
+      "bytes": 398,
+      "foreign": 0
+    },
+    {
+      "i": 82,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.257511000000022,
+      "bytes": 385,
+      "foreign": 0
+    },
+    {
+      "i": 83,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.989815000000135,
+      "bytes": 391,
+      "foreign": 0
+    },
+    {
+      "i": 84,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 3.88737500000002,
+      "bytes": 333,
+      "foreign": 0
+    },
+    {
+      "i": 85,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.2972449999999753,
+      "bytes": 444,
+      "foreign": 0
+    },
+    {
+      "i": 86,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.4511989999998605,
+      "bytes": 385,
+      "foreign": 0
+    },
+    {
+      "i": 87,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 4.769947999999886,
+      "bytes": 309,
+      "foreign": 0
+    },
+    {
+      "i": 88,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.15986799999996,
+      "bytes": 474,
+      "foreign": 0
+    },
+    {
+      "i": 89,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 5.835782999999992,
+      "bytes": 355,
+      "foreign": 0
+    },
+    {
+      "i": 90,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 6.139863000000105,
+      "bytes": 369,
+      "foreign": 0
+    },
+    {
+      "i": 91,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.092716999999993,
+      "bytes": 408,
+      "foreign": 0
+    },
+    {
+      "i": 92,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 3.842448000000104,
+      "bytes": 421,
+      "foreign": 0
+    },
+    {
+      "i": 93,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 4.087916999999834,
+      "bytes": 309,
+      "foreign": 0
+    },
+    {
+      "i": 94,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.624216999999817,
+      "bytes": 421,
+      "foreign": 0
+    },
+    {
+      "i": 95,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 5.117031999999881,
+      "bytes": 408,
+      "foreign": 0
+    },
+    {
+      "i": 96,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 11.916508000000022,
+      "bytes": 369,
+      "foreign": 0
+    },
+    {
+      "i": 97,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.611728999999968,
+      "bytes": 355,
+      "foreign": 0
+    },
+    {
+      "i": 98,
+      "returned": 5,
+      "known": 5,
+      "hits": 5,
+      "ms": 4.004717999999912,
+      "bytes": 438,
+      "foreign": 0
+    },
+    {
+      "i": 99,
+      "returned": 4,
+      "known": 4,
+      "hits": 4,
+      "ms": 4.274608000000171,
+      "bytes": 309,
+      "foreign": 0
+    }
+  ]
+}

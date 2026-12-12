@@ -1,0 +1,72 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v leanrelay >/dev/null 2>&1 || exit 0; leanrelay hook --agent claude --event SessionStart --auto",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v leanrelay >/dev/null 2>&1 || exit 0; leanrelay hook --agent claude --event UserPromptSubmit --auto",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v leanrelay >/dev/null 2>&1 || exit 0; leanrelay hook --agent claude --event PostToolUse --auto --compact",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v leanrelay >/dev/null 2>&1 || exit 0; leanrelay hook --agent claude --event PostToolUseFailure --auto",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v leanrelay >/dev/null 2>&1 || exit 0; leanrelay hook --agent claude --event Stop --auto",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v leanrelay >/dev/null 2>&1 || exit 0; leanrelay hook --agent claude --event SessionEnd --auto",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

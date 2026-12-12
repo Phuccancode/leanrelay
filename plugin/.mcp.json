@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "leanrelay": {
+      "command": "leanrelay",
+      "args": [
+        "mcp",
+        "--auto"
+      ]
+    }
+  }
+}

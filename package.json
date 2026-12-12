@@ -1,0 +1,67 @@
+{
+  "name": "leanrelay",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "bin": {
+    "leanrelay": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "prettier --check src tests bench/runner.mjs && tsc --noEmit --noUnusedLocals --noUnusedParameters --noFallthroughCasesInSwitch",
+    "test": "npm run build && node --test --test-isolation=none tests/*/*.test.mjs",
+    "ci": "npm run typecheck && npm run lint && npm test",
+    "bench": "npm run build && node bench/runner.mjs",
+    "test:package": "npm run build && sh scripts/offline-install.sh",
+    "audit:licenses": "node scripts/check-licenses.mjs",
+    "install:global": "npm ci --ignore-scripts --no-audit --no-fund && npm run build && f=$(npm pack --silent) && npm install -g \"./$f\" && rm -f \"$f\""
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "smol-toml": "1.6.0",
+    "zod": "4.4.3"
+  },
+  "files": [
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "dist",
+    "migrations"
+  ],
+  "bundleDependencies": [
+    "@modelcontextprotocol/sdk",
+    "zod",
+    "smol-toml"
+  ],
+  "description": "Shared local memory and compact command output for Claude Code and Codex CLI",
+  "license": "Apache-2.0",
+  "author": "Phoenix",
+  "homepage": "https://github.com/phuccancode/leanrelay#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phuccancode/leanrelay.git"
+  },
+  "bugs": {
+    "url": "https://github.com/phuccancode/leanrelay/issues"
+  },
+  "keywords": [
+    "claude-code",
+    "codex",
+    "mcp",
+    "ai-agents",
+    "memory",
+    "context",
+    "token-optimization",
+    "llm",
+    "developer-tools",
+    "cli"
+  ]
+}
