@@ -1,6 +1,6 @@
 {
   "name": "leanrelay",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "engines": {
     "node": "24.x"
@@ -42,6 +42,7 @@
     "smol-toml"
   ],
   "description": "Shared local memory and compact command output for Claude Code and Codex CLI",
+  "mcpName": "io.github.phuccancode/leanrelay",
   "license": "Apache-2.0",
   "author": "Phoenix",
   "homepage": "https://github.com/phuccancode/leanrelay#readme",

@@ -228,7 +228,7 @@ There is no tool that runs commands, edits configuration or selects a project.
 
 ## 10. Verification
 
-`npm run ci` runs 42 automated tests:
+`npm run ci` runs 43 automated tests:
 - Scope and isolation, WAL concurrency, migration with backup.
 - Redaction (true and false positives).
 - Every filter family against a gold-line corpus; a compacted diff applied with `git apply`.

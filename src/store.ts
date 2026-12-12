@@ -18,6 +18,11 @@ export class Failure extends Error {
 
 export const SCHEMA = 2;
 
+/** Package version, read once from package.json. */
+export const VERSION: string = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+).version;
+
 /** Apply pending migrations inside the caller's transaction. */
 export function migrate(db: DatabaseSync) {
   const version = Number(db.prepare("PRAGMA user_version").get()?.user_version);

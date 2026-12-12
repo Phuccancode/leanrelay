@@ -1,0 +1,15 @@
+name: Feature or command request
+description: A command whose output should be compacted, a host to support, or another idea
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like LeanRelay to do?
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Sample output (for a new command filter)
+      description: A short, anonymized example of the command's output, including a failing run if possible.

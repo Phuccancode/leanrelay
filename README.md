@@ -2,7 +2,7 @@
 
 **Lean context. Shared memory. Relayed between Claude Code and Codex.**
 
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) ![Node 24](https://img.shields.io/badge/node-24-green.svg) ![Local only](https://img.shields.io/badge/network-none-lightgrey.svg)
+[![npm](https://img.shields.io/npm/v/leanrelay.svg)](https://www.npmjs.com/package/leanrelay) [![CI](https://github.com/phuccancode/leanrelay/actions/workflows/ci.yml/badge.svg)](https://github.com/phuccancode/leanrelay/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) ![Node 24](https://img.shields.io/badge/node-24-green.svg) ![Local only](https://img.shields.io/badge/network-none-lightgrey.svg)
 
 ![What a coding agent reads after npm test, with and without LeanRelay](assets/demo.svg)
 
@@ -60,6 +60,20 @@ facts (#id kind/topic age):
 #1a2b3c4d decision/auth 3d: Refresh tokens rotate through Redis in refreshAccessToken [src/auth.ts] ⚠ changed src/auth.ts
 ```
 
+## Why LeanRelay?
+
+**Isn't `CLAUDE.md` / `AGENTS.md` enough?**
+Those files are loaded in full on every request, whether or not they matter to the current prompt. They are written by hand, and each agent reads its own file. LeanRelay injects only the facts that match the current prompt. It flags facts whose files changed since, and both agents read and write the same memory.
+
+**Doesn't the agent already trim output with `| tail`?**
+Sometimes. Then it either misses the failure that scrolled past, or runs the command again. LeanRelay keeps every failure line wherever it was printed and drops only passing-test lines and progress noise. The full output stays retrievable without running anything again.
+
+**Is my code sent anywhere?**
+No. LeanRelay makes no network calls, no model calls and sends no telemetry. Everything lives in `~/.leanrelay`, and secrets are redacted before they are stored.
+
+**What if it hides something important?**
+A failing command is never rewritten in Claude Code. Compacted output always says how many lines were dropped and how to read them. Unknown commands, compound shell commands and secret-like output pass through untouched.
+
 ## Results
 
 Measured on the synthetic corpora in `bench/` (Linux, Node 24); method in [ARCHITECTURE.md](ARCHITECTURE.md#10-verification).
@@ -96,8 +110,8 @@ leanrelay --help                    # everything else
 
 ```sh
 npm run install:global   # builds, packs and installs the CLI
-npm run ci               # types, formatting, 42 tests
+npm run ci               # types, formatting, 43 tests
 npm run bench            # benchmark with regression gates
 ```
 
-How it works: [ARCHITECTURE.md](ARCHITECTURE.md) · Security: [SECURITY.md](SECURITY.md) · License: [Apache-2.0](LICENSE)
+How it works: [ARCHITECTURE.md](ARCHITECTURE.md) · Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) · Security: [SECURITY.md](SECURITY.md) · License: [Apache-2.0](LICENSE)

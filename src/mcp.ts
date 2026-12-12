@@ -8,7 +8,7 @@ import {
 import { z } from "zod";
 import { Memory, fact, handoff, lookup } from "./memory.js";
 import { readArtifact, find, slice, search } from "./artifact.js";
-import { Failure } from "./store.js";
+import { Failure, VERSION } from "./store.js";
 
 // Tool definitions and these instructions are sent with every model request,
 // so they are kept short: every byte here is paid on every turn.
@@ -78,7 +78,7 @@ const artifactArgs = z.union([slice, search]);
 export async function serve(project: Memory | null) {
   const memory = project as Memory;
   const server = new Server(
-    { name: "leanrelay", version: "0.1.0" },
+    { name: "leanrelay", version: VERSION },
     { capabilities: { tools: {} }, instructions: INSTRUCTIONS },
   );
   const definitions: Tool[] = [];

@@ -2,7 +2,7 @@
 import { parseArgs } from "node:util";
 import { openSync, closeSync, readSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { Failure, openStore, project, stateHome } from "./store.js";
+import { Failure, openStore, project, stateHome, VERSION } from "./store.js";
 import { claudePluginEnabled } from "./setup.js";
 import { homedir } from "node:os";
 import { spawnSync } from "node:child_process";
@@ -102,7 +102,7 @@ async function main() {
   const v = values as Record<string, string | boolean | undefined>;
   const str = (key: string) =>
     typeof v[key] === "string" ? String(v[key]) : undefined;
-  if (v.version) return console.log("0.1.0");
+  if (v.version) return console.log(VERSION);
   const [cmd, sub, id] = p;
   if (v.help || !cmd) return console.log(HELP);
   if (

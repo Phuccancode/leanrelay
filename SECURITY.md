@@ -50,4 +50,4 @@ Deleted rows may survive in SQLite free pages, backups or SSD blocks until they 
 
 ## Reporting a vulnerability
 
-Please report security issues privately to the maintainer rather than in a public issue. Include the version (`leanrelay --version`), the steps to reproduce and the impact.
+Please report security issues privately through GitHub's "Report a vulnerability" button on the repository's Security tab, not in a public issue. Include the version (`leanrelay --version`), the steps to reproduce and the impact.

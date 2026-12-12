@@ -1,7 +1,7 @@
 {
   "name": "leanrelay",
   "displayName": "LeanRelay",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lean context, shared memory, relayed between Claude Code and Codex: relevant memory injected per prompt, compact test/build/git/search output, handoffs across sessions. Local, no API key.",
   "author": {
     "name": "Phoenix"
