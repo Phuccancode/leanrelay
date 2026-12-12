@@ -6,7 +6,7 @@
     "node": "24.x"
   },
   "bin": {
-    "leanrelay": "./dist/cli.js"
+    "leanrelay": "dist/cli.js"
   },
   "scripts": {
     "build": "tsc",
