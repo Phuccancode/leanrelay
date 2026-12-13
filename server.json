@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Phuccancode/leanrelay",
+  "title": "LeanRelay",
+  "description": "Shared local memory and compact command output for Claude Code and Codex. Local-only.",
+  "repository": {
+    "url": "https://github.com/Phuccancode/leanrelay",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/Phuccancode/leanrelay",
+  "version": "0.1.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "leanrelay",
+      "version": "0.1.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        { "type": "positional", "value": "mcp" },
+        { "type": "positional", "value": "--auto" }
+      ]
+    }
+  ]
+}
