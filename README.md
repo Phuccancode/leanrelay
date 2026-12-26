@@ -37,7 +37,7 @@ Everything runs locally in one SQLite file. No API key, no model calls, no netwo
 
 ## Quick start
 
-**Requirements:** Node.js 24 or newer (LeanRelay uses its built-in SQLite), plus Claude Code, Codex CLI or both. Tested on Linux and WSL; macOS should behave the same; native Windows is untested.
+**Requirements:** Node.js 24 or newer (LeanRelay uses its built-in SQLite), plus Claude Code, Codex CLI or both. Tested on Linux and WSL. The offline suite also runs on macOS. Native Windows is untested.
 
 ```sh
 npm install -g leanrelay

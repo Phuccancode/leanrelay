@@ -268,4 +268,4 @@ The live run also changed the design: agents often trim output themselves (`2>&1
 - Installing the plugin from the published marketplace.
 - A paired benchmark of whole-session token use on real tasks.
 
-**Not yet tested:** macOS.
+The offline tests, benchmark and package check resolve the temporary directory before creating fixture homes. This lets them run on macOS, where `/tmp` is a symlink. The CLI still rejects symlinked state directories. Live agent integrations on macOS remain unverified.
