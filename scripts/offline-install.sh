@@ -1,7 +1,8 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-work=$(mktemp -d)
+work=$(mktemp -d "${TMPDIR:-/tmp}/leanrelay-install.XXXXXXXX")
+work=$(cd "$work" && pwd -P)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/home" "$work/project" "$work/app" "$work/cache"
 npm pack --pack-destination "$work" --silent >/dev/null
