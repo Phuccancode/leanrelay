@@ -5,6 +5,7 @@ import type { Command, Filter } from "./types.js";
 import { testFilter } from "./tests.js";
 import { gitFilter, gitRemoteFilter } from "./git.js";
 import { buildFilter } from "./build.js";
+import { dockerBuildFilter } from "./docker-build.js";
 import { searchFilter } from "./search.js";
 import { dataFilter } from "./data.js";
 
@@ -16,6 +17,7 @@ const FILTERS: Filter[] = [
   gitRemoteFilter,
   searchFilter,
   buildFilter,
+  dockerBuildFilter,
   dataFilter,
 ];
 

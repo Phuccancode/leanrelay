@@ -155,3 +155,43 @@ test("test output drops passing noise and keeps failure evidence verbatim", (t) 
   assert.match(compact.stdout, /warning: unexpected result/);
   assert.doesNotMatch(compact.stdout, /PASS suite/);
 });
+
+test("docker build compacts progress in exec while preserving failure and artifact", (t) => {
+  const { root, env } = fixture(t);
+  const cli = resolve("dist/cli.js");
+  writeFileSync(
+    join(root, "docker"),
+    '#!/bin/sh\nprintf "called\\n" >> calls\ncat output.txt >&2\nexit "$FIXTURE_EXIT"\n',
+    { mode: 0o700 },
+  );
+  const progress = "#1 transferring context: 123.4kB\n".repeat(100);
+  const failure =
+    "#2 [2/2] RUN npm test\n#2 ordinary command output\n#2 ERROR: build failed\n";
+  const stderr = progress + failure;
+  writeFileSync(join(root, "output.txt"), stderr);
+  const run = (...args) =>
+    spawnSync(process.execPath, [cli, ...args], {
+      cwd: root,
+      encoding: "utf8",
+      env: {
+        ...env,
+        PATH: root + ":" + env.PATH,
+        FIXTURE_EXIT: "9",
+      },
+    });
+  const result = run("exec", "--", "docker", "build", ".");
+  assert.equal(result.status, 9);
+  assert.equal(readFileSync(join(root, "calls"), "utf8"), "called\n");
+  assert.ok(result.stderr.includes(failure));
+  assert.doesNotMatch(result.stderr, /transferring context/);
+  const id = (result.stdout + result.stderr).match(
+    /artifact show ([a-f\d]{8})\]/,
+  )[1];
+  assert.equal(
+    JSON.parse(
+      run("artifact", "show", id, "--stream", "stderr", "--limit", "4096")
+        .stdout,
+    ).data.text,
+    stderr,
+  );
+});
