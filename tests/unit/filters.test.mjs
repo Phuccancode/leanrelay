@@ -299,3 +299,40 @@ test("hook compaction recognizes output-viewing pipelines and nothing riskier", 
   ])
     assert.equal(producingCommand(command), null, command);
 });
+
+test("Docker builds keep critical lines and entire failed steps across streams", () => {
+  const s = select(["docker", "--context", "default", "build", "."]);
+  assert.equal(s.filter.name, "build");
+  assert.equal(select(["docker", "image", "build", "."]).filter.name, "build");
+  assert.equal(select(["docker", "buildx", "build", "."]).filter.name, "build");
+  assert.equal(select(["docker", "run", "build"]), null);
+  const progress = "#2 transferring context: 1.2kB";
+  const failedProgress = "#7 downloading package metadata";
+  const warning = "#3 [internal] WARNING: check the build";
+  const r = s.filter.apply(
+    {
+      argv: [],
+      stdout: [progress, failedProgress, warning, "#7 0.2 command output"].join(
+        "\n",
+      ),
+      stderr: "#7 [5/6] RUN npm test\n#7 ERROR: exit status 1\n#8 DONE 0.1s\n",
+      exit: 1,
+    },
+    s.cmd,
+  );
+  assert.ok(!r.text.includes(progress));
+  assert.ok(r.text.includes(failedProgress));
+  assert.ok(r.text.includes(warning));
+  assert.ok(r.text.includes("#7 0.2 command output"));
+  assert.ok(r.stderr.includes("#7 [5/6] RUN npm test"));
+  assert.ok(r.stderr.includes("#7 ERROR: exit status 1"));
+  assert.ok(!r.stderr.includes("#8 DONE"));
+  assert.equal(r.lossy, true);
+  assert.equal(
+    s.filter.apply(
+      { argv: [], stdout: "custom output\n", stderr: "", exit: 0 },
+      s.cmd,
+    ),
+    null,
+  );
+});

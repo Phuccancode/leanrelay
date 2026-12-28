@@ -138,7 +138,7 @@ The exit code is unchanged, stderr stays on stderr, and the last line tells the 
 |---|---|---|
 | Tests | `npm/pnpm/yarn/bun test`, `node --test`, jest, vitest, mocha, pytest, ava, tap, playwright, `cargo test`, `cargo nextest`, `go test`, `deno test`, `make test/check` | failures with their assertion and location, and the summary; passing tests are counted, not listed |
 | Git | `status`, `diff`, `show`, `log`, `push`, `pull`, `fetch`, `clone` | every `+`/`-` line of a diff with less context, short status, one line per commit, no transfer progress |
-| Build and lint | `tsc`, eslint, ruff, mypy, pyright, `cargo build/check/clippy`, `go build/vet`, make, `npm/pnpm/yarn install/build/lint`, pip, uv, gradle, mvn, `dotnet build`, `next build`, `vite build` | errors and warnings with their locations; progress bars and download lines dropped |
+| Build and lint | `tsc`, eslint, ruff, mypy, pyright, `cargo build/check/clippy`, `go build/vet`, make, `npm/pnpm/yarn install/build/lint`, pip, uv, gradle, mvn, `dotnet build`, `next build`, `vite build`, `docker build` (also `docker image/buildx build`) | errors and warnings with their locations; progress bars and download lines dropped |
 | Search | grep, rg, ag, ack, `git grep`, find, fd | up to 40 matching files, matches shared fairly between files, minified lines clipped |
 | Data and logs | `curl`, `gh --json`, `gh api`, jq, `kubectl get/logs/describe`, `docker inspect/logs`, `docker compose logs`, journalctl | long JSON arrays and strings shortened, repeated log lines counted once, error and warning lines always kept |
 
